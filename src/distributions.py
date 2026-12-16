@@ -29,9 +29,6 @@ class Law:
         """Upper partial moment E[(X-d)_+] (vectorised in d >= 0)."""
         raise NotImplementedError
 
-    def sample(self, n: int, rng: np.random.Generator) -> np.ndarray:
-        raise NotImplementedError
-
     def cdf(self, t):
         return 1.0 - self.sf(t)
 
@@ -66,9 +63,6 @@ class Exponential(Law):
     def upper(self, d):
         return np.exp(-self.rate * np.asarray(d, dtype=float)) / self.rate
 
-    def sample(self, n, rng):
-        return rng.exponential(self.mean, n)
-
 
 class Pareto(Law):
     """Pareto type I: S(t) = (scale/t)^shape for t >= scale, shape > 1."""
@@ -87,9 +81,6 @@ class Pareto(Law):
         tail = self.scale ** self.shape * np.maximum(d, self.scale) ** (1.0 - self.shape) / (self.shape - 1.0)
         return np.where(d < self.scale, self.mean - d, tail)
 
-    def sample(self, n, rng):
-        return self.scale * (1.0 - rng.random(n)) ** (-1.0 / self.shape)
-
 
 class Uniform(Law):
     """Uniform on [0, M]."""
@@ -104,9 +95,6 @@ class Uniform(Law):
     def upper(self, d):
         d = np.clip(np.asarray(d, dtype=float), 0.0, self.ess_sup)
         return (self.ess_sup - d) ** 2 / (2.0 * self.ess_sup)
-
-    def sample(self, n, rng):
-        return rng.uniform(0.0, self.ess_sup, n)
 
 
 class TruncatedExponential(Law):
@@ -127,10 +115,6 @@ class TruncatedExponential(Law):
         eM = np.exp(-self.rate * self.ess_sup)
         return ((np.exp(-self.rate * d) - eM) / self.rate - (self.ess_sup - d) * eM) / self._z
 
-    def sample(self, n, rng):
-        u = rng.random(n)
-        return -np.log(1.0 - u * self._z) / self.rate
-
 
 class Gamma(Law):
     """Gamma(shape k, scale s)."""
@@ -146,9 +130,6 @@ class Gamma(Law):
     def upper(self, d):
         z = np.asarray(d, dtype=float) / self.scale
         return self.mean * special.gammaincc(self.shape + 1.0, z) - np.asarray(d, dtype=float) * special.gammaincc(self.shape, z)
-
-    def sample(self, n, rng):
-        return rng.gamma(self.shape, self.scale, n)
 
 
 class Lognormal(Law):
@@ -168,9 +149,6 @@ class Lognormal(Law):
         ld = np.log(d)
         return self.mean * stats.norm.cdf((self.mu + self.sigma ** 2 - ld) / self.sigma) - d * stats.norm.cdf((self.mu - ld) / self.sigma)
 
-    def sample(self, n, rng):
-        return rng.lognormal(self.mu, self.sigma, n)
-
 
 class Discrete(Law):
     """Finite discrete law on nonnegative atoms (two-point law, constant, ...)."""
@@ -185,14 +163,11 @@ class Discrete(Law):
 
     def sf(self, t):
         t = np.asarray(t, dtype=float)
-        return ((self.values[None, :] > t[..., None]) * self.probs[None, :]).sum(-1)
+        return ((self.values > t[..., None]) * self.probs).sum(-1)
 
     def upper(self, d):
         d = np.asarray(d, dtype=float)
-        return (np.maximum(self.values[None, :] - d[..., None], 0.0) * self.probs[None, :]).sum(-1)
-
-    def sample(self, n, rng):
-        return rng.choice(self.values, size=n, p=self.probs)
+        return (np.maximum(self.values - d[..., None], 0.0) * self.probs).sum(-1)
 
 
 def Constant(c: float) -> Discrete:
@@ -216,14 +191,6 @@ class Mixture(Law):
     def upper(self, d):
         return sum(wi * l.upper(d) for wi, l in zip(self.weights, self.laws))
 
-    def sample(self, n, rng):
-        idx = rng.choice(len(self.laws), size=n, p=self.weights)
-        out = np.empty(n)
-        for k, law in enumerate(self.laws):
-            mask = idx == k
-            out[mask] = law.sample(int(mask.sum()), rng)
-        return out
-
 
 class Capped(Law):
     """X ^ M: the loss censored at cap M (both sf and partial moments)."""
@@ -239,9 +206,6 @@ class Capped(Law):
     def upper(self, d):
         d = np.asarray(d, dtype=float)
         return np.where(d < self.ess_sup, self.base.upper(d) - self.base.upper(self.ess_sup), 0.0)
-
-    def sample(self, n, rng):
-        return np.minimum(self.base.sample(n, rng), self.ess_sup)
 
 
 class ExpExpectedShortfallDistortion(Law):
@@ -263,9 +227,6 @@ class ExpExpectedShortfallDistortion(Law):
         d = np.asarray(d, dtype=float)
         tail = np.exp(-self.rate * d) / (self.rate * (1.0 - self.eta))
         return np.where(d < self.t0, self.t0 - d + 1.0 / self.rate, tail)
-
-    def sample(self, n, rng):
-        raise NotImplementedError("sampling is not needed")
 
 
 class Distorted(Law):
@@ -296,9 +257,6 @@ class Distorted(Law):
         arr = np.asarray(d, dtype=float)
         return np.vectorize(self._upper_scalar, otypes=[float])(arr) if arr.ndim else np.float64(self._upper_scalar(float(arr)))
 
-    def sample(self, n, rng):
-        raise NotImplementedError("sampling from a distorted law is not needed")
-
 
 class Empirical(Law):
     """Empirical law of a Monte Carlo sample (equal weights)."""
@@ -322,5 +280,3 @@ class Empirical(Law):
         j = np.searchsorted(self._x, d, side="right")
         return (self._suffix[j] - (self._n - j) * d) / self._n
 
-    def sample(self, n, rng):
-        return rng.choice(self._x, size=n)

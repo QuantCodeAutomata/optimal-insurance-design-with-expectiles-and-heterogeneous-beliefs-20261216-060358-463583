@@ -1,0 +1,2 @@
+n_pairs,max_abs_err_value,max_rel_err_value,max_abs_err_attained,max_abs_err_argmin_unique,max_abs_balance_residual,max_abs_eq_2_5,max_abs_eq_A_1,all_nonneg_restriction_ok,mc_max_rel_err_value_empirical_law,mc_max_abs_error_vs_exact,mc_samples,all_monotonicity_ok
+91,5.545012715657549e-08,1.6813528221479312e-08,1.8540724511240114e-14,5.545012715657549e-08,1.0130785099704553e-15,2.708944180085382e-14,1.8540724511240114e-14,True,1.0453910349386364e-08,0.006219550506551652,1000000,True

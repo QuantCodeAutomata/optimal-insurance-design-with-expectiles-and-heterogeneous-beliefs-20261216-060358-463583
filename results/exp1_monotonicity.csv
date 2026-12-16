@@ -1,0 +1,8 @@
+law,increasing_in_alpha,above_mean_for_alpha_gt_half,below_mean_for_alpha_lt_half,abs_dev_from_mean_at_half,degenerate
+Exponential(1.5),True,True,True,0.0,False
+"Lognormal(0,0.8)",True,True,True,0.0,False
+"Pareto(3,1)",True,True,True,0.0,False
+"Gamma(2,1)",True,True,True,0.0,False
+TwoPoint(1|5; .7|.3),True,True,True,0.0,False
+"Uniform(0,3)",True,True,True,0.0,False
+Constant(2),True,True,True,0.0,True
