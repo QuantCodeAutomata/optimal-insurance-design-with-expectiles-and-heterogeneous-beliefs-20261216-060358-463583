@@ -115,3 +115,17 @@ EXP3_BF_D_POINTS = 41  # scan points of d in the brute-force LP search
 EXP3_BF_TOL = 1e-3  # tolerated grid-induced gap between LP and analytic objective values
 EXP3_BOUNDED_Q_RATE = 0.8  # exponential rate of Q in the M_Q > M_P test (not given in the paper)
 EXP3_NONMONO_THETA = 0.1  # safety loading of the non-monotone-r example, chosen so that two separate ceded layers appear (not given in the paper)
+
+# exp_4 reference values printed in the paper (Figures 3-6 tables and text of Sec. 5.1)
+EXP4_PAPER_FIG3 = {1.2: (0.46, 3.66), 1.0: (0.40, None), 0.5: (0.38, None)}  # lambda_Q -> (d, m); Figure 3
+EXP4_PAPER_FIG4A = {1.0: (0.36, 4.9), 1.2: (0.42, 4.0), 1.4: (0.52, 3.2), 1.6: (0.62, 2.3), 1.8: (0.72, 1.7), 2.0: (0.79, 1.45)}  # Figure 4(a)
+EXP4_PAPER_FIG4A_TEXT = {1.0: (0.39, 4.91), 2.0: (0.79, 1.46)}  # endpoints quoted in the text of Sec. 5.1
+EXP4_PAPER_FIG4B = {0.5: 0.3815, 0.6: 0.3847, 0.7: 0.3879, 0.8: 0.3911, 0.9: 0.3945, 1.0: 0.3987}  # Figure 4(b): d
+EXP4_PAPER_FIG5A = {0.70: (1.03, 1.30), 0.75: (0.80, 1.70), 0.80: (0.67, 2.32), 0.85: (0.55, 2.90), 0.90: (0.46, 3.52), 0.95: (0.38, 4.28), 0.99: (0.34, 6.05)}  # Figure 5, lambda_Q=1.2
+EXP4_PAPER_FIG5B = {0.70: 0.68, 0.75: 0.56, 0.80: 0.48, 0.85: 0.44, 0.90: 0.40, 0.95: 0.36, 0.99: 0.34}  # Figure 5, lambda_Q=0.8: d
+EXP4_PAPER_FIG6A = {0.01: (0.02, 8.40), 0.10: (0.12, 5.60), 0.20: (0.22, 4.70), 0.30: (0.34, 4.00), 0.40: (0.45, 3.60), 0.50: (0.56, 3.40)}  # Figure 6, lambda_Q=1.2
+EXP4_PAPER_FIG6B = {0.0: 0.00, 0.1: 0.10, 0.2: 0.20, 0.3: 0.30, 0.4: 0.39, 0.5: 0.48}  # Figure 6, lambda_Q=0.8: d
+EXP4_PAPER_EX = 1.7472  # Ex_{0.9}^{P,Q}(X), lambda_Q=1.2; Sec. 5.1
+EXP4_PAPER_R_EX = 0.7051  # r(Ex), lambda_Q=1.2; Sec. 5.1
+EXP4_ROUND_TOL = 0.011  # tolerance for 'agrees with the paper to two decimals' (paper rounds to 2 decimals; m values read off a figure table)
+EXP4_MC_SEED_OFFSET = 4  # offset added to SEED for the exp_4 Monte Carlo cross-check
