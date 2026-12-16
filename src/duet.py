@@ -65,6 +65,8 @@ def prop_3_6(P: Law, Q: Law, alpha: float, theta: float) -> dict:
 
     def m_of_d(d: float) -> float:
         lo = max(m_hat, d)
+        if delta_U(P, Q, alpha, d, lo) >= 0.0:  # m(d) = inf{m >= m_hat v d: Delta >= 0}
+            return lo
         if delta_U(P, Q, alpha, d, top) < 0.0:
             return top
         return float(brentq(lambda m: delta_U(P, Q, alpha, d, m), lo, top, xtol=1e-14, rtol=1e-14))

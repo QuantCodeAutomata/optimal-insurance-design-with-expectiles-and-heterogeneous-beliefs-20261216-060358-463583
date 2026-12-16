@@ -28,9 +28,11 @@ EXP2_LAWS = {  # name -> (class name, constructor arguments); not specified in t
     "Pareto(3,1)": ("Pareto", (3.0, 1.0)),
     "Uniform(0,5)": ("Uniform", (5.0,)),
 }
+EXP2_NUMERIC_D_POINTS = 200  # scan points of d in the two-dimensional numerical minimisation; not specified in the paper
 EXP2_BF_CELLS = 1200  # layers of the brute-force LP grid; not specified in the paper
 EXP2_BF_D0_POINTS = 60  # scan points for the layer index d0 in the brute-force search
 EXP2_BF_CASES = [("Exponential(1)", 0.9, 0.4), ("Exponential(1)", 0.8, 0.2), ("Pareto(3,1)", 0.9, 0.4), ("Uniform(0,5)", 0.9, 0.4)]
+EXP2_BF_SHAPE_TOL = 0.05  # tolerated survival-weighted L1 distance (relative to E[X]) between the LP retention and U_m*; discretisation-induced, not in the paper
 EXP2_BF_TOL = 2e-3  # tolerated (grid-induced) gap between brute-force and analytic objective
 
 # ---------------------------------------------------------------- exp_3: duet-expectile layer structure (Thm. 3.1, Props. 3.2-3.6)

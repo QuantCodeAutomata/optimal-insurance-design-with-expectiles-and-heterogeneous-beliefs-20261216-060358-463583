@@ -1,0 +1,2 @@
+n_cases,n_insurance_regime,n_no_insurance_regime,max_abs_gap_analytic_vs_numeric_2d,all_analytic_le_numeric,all_beta_le_theta_no_insurance,bruteforce_max_abs_gap,bruteforce_min_gap,bruteforce_all_within_tol,bruteforce_all_bang_bang_stop_loss,prop36_max_abs_diff_value,all_coverage_increasing_in_alpha
+144,99,45,7.804834556424112e-09,True,True,1.3963504712499741e-06,1.0135990824444718e-07,True,True,3.9968028886505635e-15,True

@@ -1,0 +1,7 @@
+law,theta,coverage_increasing_in_alpha
+Exponential(1),0.2,True
+Exponential(1),0.5,True
+"Pareto(3,1)",0.2,True
+"Pareto(3,1)",0.5,True
+"Uniform(0,5)",0.2,True
+"Uniform(0,5)",0.5,True
