@@ -86,3 +86,24 @@ def loading_identity_residuals(law: Law, alpha: float) -> dict[str, float]:
     if alpha < 0.5:
         out["eq_A_1"] = t - (law.mean + b / (1.0 + b) * float(law.lower(t)))
     return out
+
+
+def duet_variational_objective(P: Law, Q: Law, alpha: float, d) -> np.ndarray:
+    """V(d) of Eq. (3.2): (E^P[X] + alpha/(1-alpha) E^Q[(X-d)_+] - E^P[(X-d)_+]) v d."""
+    d = np.asarray(d, dtype=float)
+    first = P.mean + alpha / (1.0 - alpha) * Q.upper(d) - P.upper(d)
+    return np.maximum(first, d)
+
+
+def duet_variational_min(P: Law, Q: Law, alpha: float, n_grid: int = 4001) -> tuple[float, float]:
+    """(min_d V(d), argmin) of Eq. (3.2) over d >= 0: grid on [0, horizon] then bounded refinement."""
+    top = max(P.horizon(), Q.horizon())
+    grid = np.linspace(0.0, top, n_grid)
+    vals = duet_variational_objective(P, Q, alpha, grid)
+    i = int(np.argmin(vals))
+    lo, hi = grid[max(i - 1, 0)], grid[min(i + 1, n_grid - 1)]
+    res = minimize_scalar(lambda d: float(duet_variational_objective(P, Q, alpha, d)), bounds=(lo, hi),
+                          method="bounded", options={"xatol": 1e-13})
+    if res.fun <= vals[i]:
+        return float(res.fun), float(res.x)
+    return float(vals[i]), float(grid[i])

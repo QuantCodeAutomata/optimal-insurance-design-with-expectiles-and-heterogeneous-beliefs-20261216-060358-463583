@@ -43,9 +43,9 @@ EXP3_LAMBDA_Q_DECREASING_R = 1.2  # Q lighter than P: r decreasing; Sec. 5.1
 EXP3_LAMBDA_Q_INCREASING_R = 0.5  # Q heavier than P: r increasing; Sec. 5.1
 EXP3_GRID_N = 3000  # cells of the layer grid for engine runs
 EXP3_BF_CELLS = 900  # cells of the LP brute-force grid
-EXP3_MIX_WEIGHT = 0.5  # weight of the heavy-tail component in the non-monotone Q (construction not given in the paper)
-EXP3_MIX_RATE_HEAVY = 0.25  # rate of the heavy exponential component of Q (not given in the paper)
-EXP3_MIX_RATE_LIGHT = 1.8  # rate of the light exponential component of Q (not given in the paper)
+EXP3_MIX_WEIGHT_LIGHT = 0.9  # weight of the light exponential component of the non-monotone Q (construction not given in the paper)
+EXP3_MIX_RATE_HEAVY = 0.4  # rate of the heavy exponential component of Q (not given in the paper)
+EXP3_MIX_RATE_LIGHT = 4.0  # rate of the light exponential component of Q (not given in the paper)
 EXP3_BOUNDED_MP = 4.0  # essential supremum M_P of the loss under P in the M_Q > M_P test (not given in the paper)
 
 # ---------------------------------------------------------------- exp_4: exponential losses under a duet expectile (Sec. 5.1, Figs. 3-6)
@@ -106,3 +106,12 @@ PAPER_SEC52 = {"ES": (1.63, 2.39), "power": 0.32, "benchmark": 0.40}  # Sec. 5.2
 PAPER_FIG8A = {0.0: (0.4, 4.9), 0.2: (0.65, 4.0), 0.4: (1.0, 3.4), 0.6: (1.6, 2.5), 0.8: (2.0, 2.0)}  # Figure 8(a) table
 PAPER_FIG8A_TEXT = {0.0: (0.39, 4.91), 0.7: (2.04, 2.04)}  # Sec. 5.2 text endpoints
 PAPER_FIG8B = {1.0: 0.40, 1.1: 0.35, 1.2: 0.32, 1.3: 0.29, 1.4: 0.267}  # Figure 8(b)
+
+# exp_3 additional settings
+EXP3_ALPHAS = [0.7, 0.8, 0.9, 0.95]  # alpha grid of the duet-expectile identity checks; not specified in the paper
+EXP3_THETAS = [0.1, 0.4, 0.8]  # theta grid for the monotone-r checks; not specified in the paper
+EXP3_LAMBDA_Q_GRID = [0.5, 0.8, 1.0, 1.2, 1.5]  # Q rates for the duet-expectile balance vs variational checks
+EXP3_BF_D_POINTS = 41  # scan points of d in the brute-force LP search
+EXP3_BF_TOL = 1e-3  # tolerated grid-induced gap between LP and analytic objective values
+EXP3_BOUNDED_Q_RATE = 0.8  # exponential rate of Q in the M_Q > M_P test (not given in the paper)
+EXP3_NONMONO_THETA = 0.1  # safety loading of the non-monotone-r example, chosen so that two separate ceded layers appear (not given in the paper)

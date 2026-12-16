@@ -152,7 +152,7 @@ def prop_3_4_inner(P: Law, Q: Law, alpha: float, theta: float, edges: np.ndarray
             tie = np.abs(psi - k_star) <= 1e-7 * max(1.0, abs(k_star))
             q[tie] = 0.0
             q = _fill_ties(q, tie, c1, c2, a, b)
-    return {"k_star": k_star, "V": float(c2 + b @ q), "H1": float(c1 + a @ q), "H2": float(c2 + b @ q),
+    return {"k_star": k_star, "V": float(max(c1 + a @ q, c2 + b @ q)), "H1": float(c1 + a @ q), "H2": float(c2 + b @ q),
             "q": np.concatenate([np.ones(j), q]), "edges": edges}
 
 
