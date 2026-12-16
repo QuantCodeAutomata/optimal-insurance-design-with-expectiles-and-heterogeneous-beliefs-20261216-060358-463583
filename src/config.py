@@ -67,19 +67,6 @@ EXP4_MC_SAMPLES_PAPER = 1_000_000  # Monte Carlo cross-check sample size
 EXP4_MC_SAMPLES_RUN = 1_000_000  # executed Monte Carlo sample size
 EXP4_PERTURB = [0.02, 0.05, 0.1]  # relative perturbations of (d, m) in the contract perturbation test; not in the paper
 
-# Paper-reported values (Sec. 5.1 text and Figure 3-6 tables). (d, m) pairs; d only for stop-loss cases.
-PAPER_EX_DUET_LQ12 = 1.7472  # Ex_{0.9}^{P,Q}(X), lambda_Q = 1.2; Sec. 5.1
-PAPER_R_AT_EX_LQ12 = 0.7051  # r(Ex), lambda_Q = 1.2; Sec. 5.1
-PAPER_FIG3 = {1.2: (0.46, 3.66), 1.0: (0.40, None), 0.5: (0.38, None)}  # Sec. 5.1 text
-PAPER_FIG3_R4 = {1.2: 0.81, 1.0: 0.40, 0.5: 0.38}  # Figure 3 table, R*(4)
-PAPER_FIG4A = {1.0: (0.36, 4.9), 1.2: (0.45, 4.1), 1.4: (0.56, 3.3), 1.6: (0.65, 2.7), 1.8: (0.73, 2.1), 2.0: (0.77, 1.4)}  # Figure 4(a) table
-PAPER_FIG4A_SPEC = {1.0: (0.36, 4.9), 1.2: (0.42, 4.0), 1.4: (0.52, 3.2), 1.6: (0.62, 2.3), 1.8: (0.72, 1.7), 2.0: (0.79, 1.45)}  # alternative read-off of the same panel
-PAPER_FIG4A_TEXT = {1.0: (0.39, 4.91), 2.0: (0.79, 1.46)}  # Sec. 5.1 text endpoints
-PAPER_FIG4B = {0.5: 0.381, 0.6: 0.384, 0.7: 0.386, 0.8: 0.389, 0.9: 0.392, 1.0: 0.399}  # Figure 4(b) table
-PAPER_FIG5A = {0.70: (1.05, 1.3), 0.75: (0.83, 1.8), 0.80: (0.68, 2.35), 0.85: (0.56, 2.95), 0.90: (0.47, 3.6), 0.95: (0.39, 4.4), 0.99: (0.34, 6.1)}  # Figure 5(a)
-PAPER_FIG5B = {0.70: 0.68, 0.75: 0.56, 0.80: 0.49, 0.85: 0.44, 0.90: 0.39, 0.95: 0.36, 0.99: 0.34}  # Figure 5(b)
-PAPER_FIG6A = {0.01: (0.0, 8.4), 0.10: (0.10, 5.5), 0.20: (0.22, 4.7), 0.30: (0.34, 4.05), 0.40: (0.45, 3.65), 0.50: (0.56, 3.4)}  # Figure 6(a)
-PAPER_FIG6B = {0.0: 0.0, 0.1: 0.105, 0.2: 0.20, 0.3: 0.30, 0.4: 0.40, 0.5: 0.475}  # Figure 6(b)
 
 # ---------------------------------------------------------------- exp_5: heterogeneous pricing, general threshold solution (Thm. 4.1, Prop. 4.1)
 EXP5_ALPHA = 0.9  # expectile level of the policyholder; not specified in the paper for this experiment
