@@ -90,6 +90,11 @@ EXP5_GRID_CELLS = 3000  # cells of the engine grid
 EXP5_BF_CELLS = 900  # cells of the LP brute-force grid
 EXP5_BOUNDED_MP = 3.0  # M_P of the M_P < M_Q boundary case
 EXP5_BOUNDED_MQ = 3.0  # M_Q of the M_P > M_Q boundary case
+EXP5_BF_D0_POINTS = 41  # d0 grid points of the brute-force LP scan over [0, top]; not specified in the paper
+EXP5_FINE_TOP = 8.0  # upper end of the uniform part of the layer grid (loss units); not specified in the paper
+EXP5_TAIL_CELLS = 150  # geometric tail cells above EXP5_FINE_TOP; not specified in the paper
+EXP5_VALUE_TOL = 2e-4  # tolerance for 'analytic value not worse than LP value' (discretisation error of the LP grid)
+EXP5_BOUNDARY_TOL = 1e-6  # tolerance for the Remark 4.1 boundary checks on q
 
 # ---------------------------------------------------------------- exp_6: distortion premium (Props. 4.2-4.3, Sec. 5.2, Figs. 7-8)
 EXP6_ALPHA = 0.9  # expectile level; Sec. 5.2

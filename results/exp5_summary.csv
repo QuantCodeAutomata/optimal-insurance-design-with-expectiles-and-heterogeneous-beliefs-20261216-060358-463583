@@ -1,0 +1,2 @@
+n_cases,max_abs_gap_analytic_vs_lp,all_analytic_not_worse_than_lp,max_abs_gap_direct_vs_analytic,all_G1_equal_G2,all_non_cheap,all_d2_ge_expectile,all_d0_in_d1_d2,min_xi_rule_agreement,boundary_checks_hold,q_equals_p_abs_value_diff
+5,6.989207099517003e-06,True,6.661338147750939e-16,True,True,True,True,1.0,True,5.100213302799972e-07
